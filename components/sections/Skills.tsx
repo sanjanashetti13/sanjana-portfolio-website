@@ -1,10 +1,22 @@
 import { useRef } from "react";
 import { skills } from "@/data/content";
-import { SkillBlock } from "@/components/ui/SkillBlock";
+import { SkillCategoryCard } from "@/components/skills/SkillCategoryCard";
 import { SkillsLaptopReveal } from "@/components/skills/SkillsLaptopReveal";
+
+const categoryClass: Record<string, string> = {
+  "Programming & Core": "skill-group--core",
+  "AI / ML": "skill-group--ai",
+  "Development & APIs": "skill-group--dev",
+  "Tools & DevOps": "skill-group--tools",
+  "Data & Cloud": "skill-group--data",
+};
+
+const leadingCategories = new Set(["Programming & Core", "AI / ML"]);
 
 export function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
+  const leading = skills.filter((group) => leadingCategories.has(group.category));
+  const trailing = skills.filter((group) => !leadingCategories.has(group.category));
 
   return (
     <section id="skills" ref={sectionRef} className="skills-section">
@@ -17,18 +29,27 @@ export function Skills() {
               </div>
             </header>
 
-            <div className="skills-orbital">
-              <div className="skills-orbital__center">
+            <div className="skills-board">
+              {leading.map((group) => (
+                <SkillCategoryCard
+                  key={group.category}
+                  category={group.category}
+                  items={group.items}
+                  className={categoryClass[group.category]}
+                />
+              ))}
+
+              <div className="skills-board__laptop">
                 <SkillsLaptopReveal sectionRef={sectionRef} />
               </div>
 
-              {skills.map((skill, i) => (
-                <div
-                  key={skill.category}
-                  className={`skills-orbital__card skills-orbital__card--${i}`}
-                >
-                  <SkillBlock category={skill.category} items={skill.items} />
-                </div>
+              {trailing.map((group) => (
+                <SkillCategoryCard
+                  key={group.category}
+                  category={group.category}
+                  items={group.items}
+                  className={categoryClass[group.category]}
+                />
               ))}
             </div>
           </div>

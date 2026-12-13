@@ -33,6 +33,10 @@ function easeOutCubic(t: number) {
   return 1 - Math.pow(1 - t, 3);
 }
 
+function easeInOutCubic(t: number) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
 function segment(p: number, start: number, end: number) {
   if (p <= start) return 0;
   if (p >= end) return 1;
@@ -51,22 +55,23 @@ function applyOpenState(
     shadowScale: MotionValue<number>;
     ambientGlow: MotionValue<number>;
   },
-  p: number
+  p: number,
+  riseFrom: number = REST.riseY
 ) {
-  const riseP = easeOutCubic(segment(p, 0, 0.26));
-  values.riseY.set(lerp(REST.riseY, 0, riseP));
+  const riseP = easeOutCubic(segment(p, 0, 0.16));
+  values.riseY.set(lerp(riseFrom, 0, riseP));
   values.rotateZ.set(lerp(REST.rotateZ, 0, riseP));
   values.shadowOpacity.set(lerp(REST.shadowOpacity, 0.85, riseP));
   values.shadowScale.set(lerp(REST.shadowScale, 1, riseP));
 
-  const lidP = easeOutCubic(segment(p, 0.2, 0.55));
+  const lidP = easeInOutCubic(segment(p, 0.05, 0.62));
   values.lidOpen.set(lerp(LID_CLOSED_DEG, LID_OPEN_DEG, lidP));
 
-  const screenP = easeOutCubic(segment(p, 0.48, 0.72));
+  const screenP = easeOutCubic(segment(p, 0.46, 0.72));
   values.screenOpacity.set(screenP);
   values.screenBrightness.set(lerp(REST.screenBrightness, 1, screenP));
   values.displayGlow.set(screenP);
-  values.ambientGlow.set(lerp(REST.ambientGlow, 1, easeOutCubic(segment(p, 0.35, 0.85))));
+  values.ambientGlow.set(lerp(REST.ambientGlow, 1, easeOutCubic(segment(p, 0.18, 0.68))));
 }
 
 export type SkillsLaptopRevealState = {
@@ -122,6 +127,11 @@ export function useSkillsLaptopReveal(
     const section = sectionRef.current;
     if (!section) return;
 
+    const laptop = section.querySelector<HTMLElement>(".skills-board__laptop");
+    const desktop = window.innerWidth >= 1024;
+    const triggerEl = desktop || !laptop ? section : laptop;
+    const riseFrom = desktop ? REST.riseY : 28;
+
     const values = {
       riseY,
       rotateZ,
@@ -135,23 +145,26 @@ export function useSkillsLaptopReveal(
     };
 
     const trigger = ScrollTrigger.create({
-      trigger: section,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: 0.35,
+      trigger: triggerEl,
+      start: () => (window.innerWidth >= 1024 ? "top top" : "top 58%"),
+      end: () => (window.innerWidth >= 1024 ? "bottom 78%" : "center 46%"),
+      scrub: 0.4,
+      invalidateOnRefresh: true,
       onUpdate: (self) => {
         scrollProgress.set(self.progress);
-        applyOpenState(values, self.progress);
+        applyOpenState(values, self.progress, riseFrom);
       },
     });
 
-    applyOpenState(values, trigger.progress);
+    applyOpenState(values, trigger.progress, riseFrom);
     scrollProgress.set(trigger.progress);
 
     const onResize = () => ScrollTrigger.refresh();
     window.addEventListener("resize", onResize);
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
 
     return () => {
+      window.clearTimeout(refreshTimer);
       window.removeEventListener("resize", onResize);
       trigger.kill();
     };

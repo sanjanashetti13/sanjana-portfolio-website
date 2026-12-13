@@ -7,6 +7,7 @@ import { LaptopWorkspaceScreen } from "./LaptopWorkspaceScreen";
 
 interface SkillsLaptopRevealProps {
   sectionRef: RefObject<HTMLElement | null>;
+  staticOpen?: boolean;
 }
 
 function LaptopBase() {
@@ -83,12 +84,15 @@ function LaptopLidAnimated({
   );
 }
 
-export function SkillsLaptopReveal({ sectionRef }: SkillsLaptopRevealProps) {
+export function SkillsLaptopReveal({
+  sectionRef,
+  staticOpen = false,
+}: SkillsLaptopRevealProps) {
   const reduced = usePrefersReducedMotion();
   const reveal = useSkillsLaptopReveal(sectionRef);
   const illuminationOpacity = useTransform(reveal.displayGlow, (g) => g * 0.42);
 
-  if (reduced) {
+  if (reduced || staticOpen) {
     return (
       <div className="skills-laptop-reveal skills-laptop-reveal--static" aria-hidden="true">
         <SkillsAmbientBackground ambientGlow={reveal.ambientGlow} />
@@ -114,24 +118,26 @@ export function SkillsLaptopReveal({ sectionRef }: SkillsLaptopRevealProps) {
       />
 
       <div className="skills-laptop-reveal__stage">
-        <motion.div
-          className="skills-laptop-reveal__rig"
-          style={{ y: reveal.riseY, rotateZ: reveal.rotateZ }}
-        >
+        <div className="skills-laptop-reveal__rig">
           <motion.div
-            className="skills-laptop-reveal__shadow"
-            style={{ opacity: reveal.shadowOpacity, scaleX: reveal.shadowScale }}
-          />
-          <div className="skills-laptop-reveal__device">
-            <LaptopBase />
-            <LaptopLidAnimated
-              lidOpen={reveal.lidOpen}
-              screenOpacity={reveal.screenOpacity}
-              screenBrightness={reveal.screenBrightness}
-              displayGlow={reveal.displayGlow}
+            className="skills-laptop-reveal__float"
+            style={{ y: reveal.riseY, rotateZ: reveal.rotateZ }}
+          >
+            <motion.div
+              className="skills-laptop-reveal__shadow"
+              style={{ opacity: reveal.shadowOpacity, scaleX: reveal.shadowScale }}
             />
-          </div>
-        </motion.div>
+            <div className="skills-laptop-reveal__device">
+              <LaptopBase />
+              <LaptopLidAnimated
+                lidOpen={reveal.lidOpen}
+                screenOpacity={reveal.screenOpacity}
+                screenBrightness={reveal.screenBrightness}
+                displayGlow={reveal.displayGlow}
+              />
+            </div>
+          </motion.div>
+        </div>
       </div>
     </div>
   );

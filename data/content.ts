@@ -25,10 +25,8 @@ export const about = {
 
 export const experienceMarquee = [
   "Traction Layer AI",
-  "Infosys",
   "Freelance",
   "Klean Tech Systems",
-  "Beckn Protocol",
 ];
 
 export const experienceSubtitle =
@@ -57,7 +55,7 @@ export type ExperienceEntry = {
 
 export const experience: ExperienceEntry[] = [
   {
-    date: "May 2026",
+    date: "Dec 2026",
     yearLabel: "2026",
     role: "Freelance Full-Stack Developer",
     org: "Freelance — Klean Tech Systems",
@@ -93,24 +91,6 @@ export const experience: ExperienceEntry[] = [
     metrics: ["Multi-Agent RAG", "Multilingual", "Production Ready"],
     githubLink: "https://github.com/Pavan-Sanjana-KLE/Ambient-AI",
     paperLink: "/research%20ppers/Ambient-ai%20paper.pdf",
-  },
-  {
-    date: "Aug 2025 – Jan 2026",
-    yearLabel: "2025",
-    role: "Project Intern",
-    org: "Infosys — Decentralized Slot Booking",
-    company: "Infosys",
-    tag: "Infosys",
-    projectTitle: "Decentralized Slot Booking System",
-    initials: "IN",
-    logoUrl: "/logos/infosys.png",
-    points: [
-      "Architected Beckn-compliant microservices across Gateway, BAP, BPP, and AI Service.",
-      "Built distributed async workflows orchestrating inter-service communication to protocol standards.",
-    ],
-    tech: [],
-    metrics: ["Distributed Architecture", "Production Ready", "Async Communication"],
-    githubLink: "https://github.com/Pavan-Sanjana-KLE/Beckn-dapp-infosys",
   },
 ];
 
@@ -195,6 +175,69 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "sentinel",
+    section: "production",
+    typeBadge: "AI",
+    typeLabel: "Agentic AI · Monitoring",
+    filters: ["AI", "Full Stack"],
+    category: "AI",
+    tag: "Agentic AI",
+    title: "Sentinel",
+    description:
+      "Checking sites, feeds, portals, and email by hand is easy to forget, and simple change detectors alert on noise nobody asked about. Built an agentic monitor that takes a goal in plain language, calls the model only after a real change, and stores an alert only when the new item is in scope and its link comes from the page itself.",
+    cardDescription:
+      "Agentic monitor for sites, feeds, login pages, and Gmail — alerts only when the goal matches.",
+    highlights: [
+      "Coordinated Planning, Monitoring, Scope, Analysis, and Action agents, with a deterministic gate that has the final say on every alert",
+      "Normalized and hashed page text so unchanged or noise-only checks never reach the model",
+      "Grounded every alert link in the fetched page, and alerted once per event unless the goal asks for repeats",
+      "Covered public pages, RSS and Atom feeds, one saved sign-in page, and Gmail without site-specific code",
+    ],
+    highlightPills: [
+      { label: "Multi-Agent", variant: "accent" },
+      { label: "Strands Agents" },
+      { label: "Groq" },
+      { label: "Grounded Alerts" },
+      { label: "Playwright" },
+      { label: "309 Tests", variant: "accent" },
+    ],
+    highlightNote:
+      "Agents decide how to read a source and whether a change matches the goal. Python enforces scope, link grounding, and one alert per event.",
+    tags: [
+      "Agentic AI",
+      "Multi-Agent Systems",
+      "Change Detection",
+      "Gmail API",
+      "Playwright",
+      "FastAPI",
+    ],
+    stack: ["Python", "FastAPI", "React", "TypeScript", "Strands Agents", "Groq", "Playwright", "SQLite", "n8n"],
+    github: "https://github.com/PavanNagesh/Sentinel",
+    demo: null,
+    paper: null,
+    metrics: ["309 / 309 Tests", "Model Only After a Change", "Grounded Item Links", "Live YouTube Alert"],
+    featured: true,
+    imageUrl: null,
+    role: "AI Engineer",
+    status: "Completed",
+    badge: "309 Tests Passing",
+    year: "2026",
+    teamSize: 2,
+    context: "Course Project",
+    problem:
+      "A new paper, a channel upload, a college notice, or an email from a recruiter is easy to miss. Keyword rules miss different wording, and raw page diffs fire on view counts, timestamps, and rotating recommendations.",
+    solution:
+      "Built Sentinel as a staged pipeline on FastAPI, React, SQLite, Playwright, and n8n. Deterministic code fetches, normalizes, and hashes content first. Strands agents on Groq (openai/gpt-oss-20b) decide how to read the source, which page sections the goal is about, whether the change matches, and which new items to name. A deterministic alert gate then accepts only a real, in-scope change whose links exist on the page. Saved sign-ins use a session the person creates in their own browser — Sentinel never types passwords or bypasses CAPTCHAs.",
+    impact:
+      "All 309 backend tests pass. Live runs alerted on a new YouTube upload and a Hugging Face paper with links taken from the page, ignored viewer-clip and timestamp noise, and raised one sign-in-required alert when a saved session expired.",
+    challenges:
+      "Groq's free tier rate-limits judgments, so a blocked call has to keep the change for a later check instead of guessing. Alert links can only come from the page's own catalog, and a login page has to work from a user-created session without storing passwords, solving CAPTCHAs, or hiding automation.",
+    learnings:
+      "A monitoring system can be genuinely agentic and still dependable when deterministic code sits on both sides of the model: call it only after a real change, then enforce scope, grounding, and de-duplication before anything is stored.",
+    timeline: "Oct 2026 – Nov 2026",
+    screenshots: [],
+  },
   {
     slug: "moneyflow-ai",
     section: "production",
@@ -297,57 +340,6 @@ export const projects: Project[] = [
     learnings:
       "Strengthened my approach to grounding LLM outputs in retrieved evidence and designing RAG systems where traceability matters as much as answer quality.",
     timeline: "Sep 2025 – Jan 2026",
-    screenshots: [],
-  },
-  {
-    slug: "blockchain-certificate-verification",
-    section: "production",
-    typeBadge: "Blockchain",
-    filters: ["Blockchain"],
-    category: "Blockchain",
-    tag: "Blockchain",
-    title: "Blockchain Academic Certificate Verification",
-    description:
-      "Academic credentials are easy to forge and slow to verify manually. Deployed an on-chain verification system with hashed certificates on Ethereum and documents on IPFS — giving institutions tamper-proof proof in seconds.",
-    cardDescription: "Tamper-proof academic certificate verification on Ethereum and IPFS.",
-    highlights: [
-      "Wrote Solidity smart contracts for immutable certificate registration and lookup",
-      "Implemented SHA-256 hashing to bind document integrity to on-chain records",
-      "Connected MetaMask authentication and Web3.js for wallet-based issuer and verifier flows",
-      "Stored certificate files on IPFS for decentralized, tamper-resistant document access",
-    ],
-    highlightPills: [
-      { label: "Ethereum" },
-      { label: "Solidity" },
-      { label: "IPFS" },
-      { label: "MetaMask" },
-      { label: "Web3" },
-      { label: "Tamper Proof", variant: "accent" },
-    ],
-    stack: ["Solidity", "Ethereum", "React", "Node.js", "IPFS", "MetaMask", "Web3.js"],
-    github: "https://github.com/sanjanashetti13/EduChainGuard-with-geth",
-    demo: null,
-    paper: null,
-    metrics: ["On-Chain Verification", "IPFS Storage", "SHA-256 Hashing", "MetaMask Auth"],
-    featured: false,
-    imageUrl: null,
-    role: "Full-Stack Developer",
-    status: "Completed",
-    badge: null,
-    year: "2025",
-    teamSize: 3,
-    context: "Personal Project",
-    problem:
-      "Universities and employers lack a fast, transparent way to confirm whether an academic certificate is authentic and unaltered.",
-    solution:
-      "Deployed Ethereum smart contracts with SHA-256 certificate hashing, MetaMask-based authentication, and IPFS document storage behind a React and Node.js application.",
-    impact:
-      "Delivered tamper-proof certificate verification where document integrity is cryptographically tied to an on-chain record employers can trust.",
-    challenges:
-      "Getting smart contract state, IPFS uploads, and wallet authentication to work reliably across issuer and verifier roles required tight coordination between on-chain and off-chain components.",
-    learnings:
-      "Gained hands-on experience bridging Web3 primitives with a usable product flow — where security properties only matter if the UX makes verification straightforward.",
-    timeline: "Aug 2025 – Nov 2025",
     screenshots: [],
   },
   {
@@ -581,7 +573,7 @@ export const projects: Project[] = [
       "Migrating messy spreadsheet data into a normalized schema without breaking existing product catalogs required careful import validation. Automating GST rules while keeping invoices flexible for edge cases added business-logic complexity under a tight freelance timeline.",
     learnings:
       "Learned to ship production software for a real client where reliability, deployment automation, and domain-specific tax logic matter as much as the UI.",
-    timeline: "May 2026 – Present",
+    timeline: "Dec 2026 – Present",
     screenshots: [],
   },
   {
@@ -819,56 +811,48 @@ export const projects: Project[] = [
 
 export const skills = [
   {
-    category: "Languages",
-    items: ["Python", "C++", "Java", "JavaScript", "SQL", "HTML", "CSS"],
-  },
-  {
-    category: "Frameworks & Libraries",
-    items: ["React.js", "Node.js", "FastAPI", "LangChain", "Flutter"],
-  },
-  {
-    category: "AI / Machine Learning",
+    category: "Programming & Core",
+    icon: "code",
     items: [
-      "Machine Learning",
-      "Generative AI",
-      "LLMs",
-      "RAG",
-      "Prompt Engineering",
-      "FAISS",
-      "XGBoost",
-      "EDA",
-      "Power BI",
+      { name: "C++", icon: "cpp" },
+      { name: "Java", icon: "java" },
+      { name: "Object-Oriented Programming", icon: "oop" },
     ],
   },
   {
-    category: "Backend & Architecture",
+    category: "AI / ML",
+    icon: "ai",
     items: [
-      "REST APIs",
-      "Microservices",
-      "Full-Stack Dev",
-      "Blockchain",
-      "ETL Pipelines",
-      "Informatica IDMC",
-      "Apache Spark",
-      "PySpark",
+      { name: "Machine Learning Fundamentals", icon: "ml" },
+      { name: "Generative AI", icon: "genai" },
+      { name: "AI Agents", icon: "agents" },
     ],
   },
   {
-    category: "Databases",
+    category: "Development & APIs",
+    icon: "layers",
     items: [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "MSSQL",
-      "Prisma",
-      "Schema Design",
-      "Data Modelling",
-      "Data Warehousing",
+      { name: "REST APIs", icon: "api" },
+      { name: "Postman", icon: "postman" },
+      { name: "RAG", icon: "rag" },
     ],
   },
   {
-    category: "Tools & Platforms",
-    items: ["Git", "GitHub", "Linux", "Docker", "Ansible", "CI/CD", "Vercel"],
+    category: "Tools & DevOps",
+    icon: "tools",
+    items: [
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "Docker", icon: "docker" },
+    ],
+  },
+  {
+    category: "Data & Cloud",
+    icon: "data",
+    items: [
+      { name: "MySQL", icon: "mysql" },
+      { name: "Azure Databricks", icon: "databricks" },
+    ],
   },
 ];
 
@@ -927,6 +911,14 @@ export type CertificateEntry = {
 };
 
 export const certificates: CertificateEntry[] = [
+  {
+    title: "ITI 2026 – Blockchain Paper Presenter",
+    issuer: "NIT Agartala",
+    issued: "Nov 2026",
+    credentialId: "SCRS/ITI 2026/PC/963",
+    logoUrl: "/logos/nit-agartala.jpg",
+    certificateUrl: "/certificates/iti-2026-presentation.pdf",
+  },
   {
     title: "AI Agents Fundamentals",
     issuer: "Hugging Face",
